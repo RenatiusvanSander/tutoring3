@@ -63,7 +63,12 @@ public class TutoringAppointmentEntityServiceImpl implements TutoringAppointment
 
 	@Override
 	public List<TutoringAppointmentEntity> loadNotAccomplishedTutoringAppointments() {
-		return tutoringAppointmentEntityRepository.findByisAccomplishedFalse();
+		return tutoringAppointmentEntityRepository.findByAccomplishedFalse();
+	}
+
+	@Override
+	public void deleteTutoringAppointment(TutoringAppointmentEntity appointmentToDelete) {
+		tutoringAppointmentEntityRepository.delete(appointmentToDelete);
 	}
 
 }

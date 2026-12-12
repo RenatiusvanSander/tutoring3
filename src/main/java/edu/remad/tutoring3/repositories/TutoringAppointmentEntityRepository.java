@@ -33,9 +33,9 @@ public interface TutoringAppointmentEntityRepository extends JpaRepository<Tutor
 	/**
 	 * Finds tutoring appointments that are not yet accomplished.
 	 *
-	 * @return list of {@link TutoringAppointmentEntity} where {@code isAccomplished == false}; never null
+	 * @return list of {@link TutoringAppointmentEntity} where {@code accomplished == false}; never null
 	 */
-	List<TutoringAppointmentEntity> findByisAccomplishedFalse();
+	List<TutoringAppointmentEntity> findByAccomplishedFalse();
 
 	/**
 	 * Finds all appointments for the given user whose start date/time falls between the provided start and end.

@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -235,4 +236,24 @@ public class TestApiTutoringAppointmentController {
 		
 		return new ResponseEntity<>(notAccomplishedAppointments, HttpStatusCode.valueOf(200));
 	}
+	
+	/**
+	 * Deletes a {@link TutoringAppointmentEntity}
+	 * 
+	 * @param id tutoring appontmnet's identifier to delete
+	 * @return {@link ResponseEntity}
+	 */
+	@DeleteMapping("/delete/{id}")
+	public ResponseEntity<Object> deleteTutoringAppointment(@PathVariable("id") Long id) {
+		TutoringAppointmentEntity loadedAppointment = appointmentService.loadTutoringApointment(id);
+		
+		if(loadedAppointment == null) {
+			return ResponseEntity.status(HttpStatusCode.valueOf(404)).build();
+		}
+		
+		appointmentService.deleteTutoringAppointment(loadedAppointment);
+		
+		return ResponseEntity.status(HttpStatusCode.valueOf(204)).build();
+	}
+	
 }
