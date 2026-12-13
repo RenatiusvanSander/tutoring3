@@ -66,4 +66,11 @@ public interface TutoringAppointmentEntityService {
 	 */
 	List<TutoringAppointmentEntity> loadNotAccomplishedTutoringAppointments();
 	
+	/**
+	 * Deletes a {@link TutoringAppointmentEntity}
+	 * 
+	 * @param appointmentToDelete the {@link TutoringAppointmentEntity} to delete
+	 */
+	void deleteTutoringAppointment(TutoringAppointmentEntity appointmentToDelete);
+	
 }

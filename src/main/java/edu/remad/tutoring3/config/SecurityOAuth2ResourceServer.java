@@ -35,13 +35,24 @@ public class SecurityOAuth2ResourceServer {
 				.sessionManagement(management -> management.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.build();
 	}
-
+	
 	@Bean
 	@Order(2)
-	SecurityFilterChain unauthroizedFilterChain(HttpSecurity http) throws Exception {
+	SecurityFilterChain unauthorizedApiTestFilterChain(HttpSecurity http) throws Exception {
+		return http
+				.securityMatcher("/test/**")
+				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(auth -> auth.requestMatchers("/test/**").permitAll().anyRequest().authenticated())
+				.build();
+	}
+
+	@Bean
+	@Order(3)
+	SecurityFilterChain unauthorizedFilterChain(HttpSecurity http) throws Exception {
 		return http.securityMatcher("/**")
 				.sessionManagement(session -> session.maximumSessions(1).maxSessionsPreventsLogin(true))
 				.authorizeHttpRequests(requests -> requests.anyRequest().permitAll())
 				.csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())).build();
 	}
+	
 }
